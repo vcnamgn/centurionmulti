@@ -2,7 +2,7 @@
   "format": "Centurion-Documentation",
   "version": 1,
   "date": "2026-10-17",
-  "noteHash": "f48ab0478253d3ef9a70232aab86eb40096be210fbdf62cdf094e4bf75f86ea7",
+  "noteHash": "4bbb7c944262791e6e6a4474705cd43a2355d6a454edbea116716f7c2b7ef879",
   "modules": [
     {
       "file": "simulateur/centurion-engine.js",
@@ -2528,7 +2528,7 @@
       "file": "simulateur/centurion-cc-regul.html",
       "title": "Ateliers CC",
       "description": "Édition, évaluation, stockage et code hérité inactif.",
-      "sha256": "82665d55810b4b58ecc3c9f2506caae0bf87476d22b4d26d71d0e728f78cd47a",
+      "sha256": "32d3decc8677a6bb345b9d5d6fef28ba9756dcf5b79ee5b80d5dae952710d2e1",
       "functions": [
         {
           "name": "saturationPressureMPa",
@@ -2996,731 +2996,755 @@
         },
         {
           "name": "loadSelectedSolution",
-          "line": 4029,
+          "line": 4032,
           "signature": "loadSelectedSolution(event)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4029"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4032"
         },
         {
           "name": "recordRegMutation",
-          "line": 4069,
+          "line": 4077,
           "signature": "recordRegMutation(before, label = \"Modification\")",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4069"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4077"
         },
         {
           "name": "undoRegulationEdit",
-          "line": 4084,
+          "line": 4092,
           "signature": "undoRegulationEdit()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4084"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4092"
         },
         {
           "name": "redoRegulationEdit",
-          "line": 4094,
+          "line": 4102,
           "signature": "redoRegulationEdit()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4094"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4102"
         },
         {
           "name": "exportRegModel",
-          "line": 4104,
+          "line": 4112,
           "signature": "exportRegModel()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4104"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4112"
         },
         {
           "name": "importRegModelFile",
-          "line": 4146,
+          "line": 4154,
           "signature": "importRegModelFile(file)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4146"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4154"
         },
         {
           "name": "restoreRegAutosave",
-          "line": 4162,
+          "line": 4170,
           "signature": "restoreRegAutosave()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4162"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4170"
         },
         {
           "name": "affineCoefficients",
-          "line": 4181,
+          "line": 4189,
           "signature": "affineCoefficients(params)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4181"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4189"
         },
         {
           "name": "regNodeSymbol",
-          "line": 4187,
+          "line": 4195,
           "signature": "regNodeSymbol(node)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4187"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4195"
         },
         {
           "name": "regNodeHasInput",
-          "line": 4192,
-          "signature": "regNodeHasInput(node)",
-          "publicApi": false,
-          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4192"
-        },
-        {
-          "name": "regNodeHasOutput",
-          "line": 4196,
-          "signature": "regNodeHasOutput(node)",
-          "publicApi": false,
-          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4196"
-        },
-        {
-          "name": "regInputLabel",
           "line": 4200,
-          "signature": "regInputLabel(index)",
+          "signature": "regNodeHasInput(node)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
           "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4200"
         },
         {
-          "name": "regInputKey",
+          "name": "regNodeHasOutput",
           "line": 4204,
-          "signature": "regInputKey(index)",
+          "signature": "regNodeHasOutput(node)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
           "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4204"
         },
         {
-          "name": "regUsedInputIndices",
+          "name": "regInputLabel",
           "line": 4208,
-          "signature": "regUsedInputIndices(node)",
+          "signature": "regInputLabel(index)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
           "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4208"
         },
         {
+          "name": "regInputKey",
+          "line": 4212,
+          "signature": "regInputKey(index)",
+          "publicApi": false,
+          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4212"
+        },
+        {
+          "name": "regUsedInputIndices",
+          "line": 4216,
+          "signature": "regUsedInputIndices(node)",
+          "publicApi": false,
+          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4216"
+        },
+        {
           "name": "regInputPortCount",
-          "line": 4215,
+          "line": 4223,
           "signature": "regInputPortCount(node)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4215"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4223"
         },
         {
           "name": "ensureSumCoefficients",
-          "line": 4225,
-          "signature": "ensureSumCoefficients(node, count = regInputPortCount(node))",
-          "publicApi": false,
-          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4225"
-        },
-        {
-          "name": "regNodeMinHeight",
           "line": 4233,
-          "signature": "regNodeMinHeight(node)",
+          "signature": "ensureSumCoefficients(node, count = regInputPortCount(node))",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
           "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4233"
         },
         {
+          "name": "regNodeMinHeight",
+          "line": 4241,
+          "signature": "regNodeMinHeight(node)",
+          "publicApi": false,
+          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4241"
+        },
+        {
           "name": "regNodeHeight",
-          "line": 4238,
+          "line": 4246,
           "signature": "regNodeHeight(node)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4238"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4246"
         },
         {
           "name": "regInputPortY",
-          "line": 4242,
+          "line": 4250,
           "signature": "regInputPortY(node, inputIndex)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4242"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4250"
         },
         {
           "name": "regFieldsForNode",
-          "line": 4247,
+          "line": 4255,
           "signature": "regFieldsForNode(node)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4247"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4255"
         },
         {
           "name": "regNodeSummary",
-          "line": 4258,
+          "line": 4266,
           "signature": "regNodeSummary(node)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4258"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4266"
         },
         {
           "name": "jsNumber",
-          "line": 4301,
+          "line": 4309,
           "signature": "jsNumber(value, digits = 4)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4301"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4309"
         },
         {
           "name": "normalizedOperatorInputs",
-          "line": 4311,
+          "line": 4319,
           "signature": "normalizedOperatorInputs(node)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4311"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4319"
         },
         {
           "name": "operatorDocumentation",
-          "line": 4317,
+          "line": 4325,
           "signature": "operatorDocumentation(node)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4317"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4325"
         },
         {
           "name": "operatorCurveDefinition",
-          "line": 4477,
+          "line": 4485,
           "signature": "operatorCurveDefinition(node)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4477"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4485"
         },
         {
           "name": "drawOperatorCurve",
-          "line": 4515,
+          "line": 4523,
           "signature": "drawOperatorCurve(node)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4515"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4523"
         },
         {
           "name": "updateOperatorInfo",
-          "line": 4545,
+          "line": 4553,
           "signature": "updateOperatorInfo(node)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4545"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4553"
         },
         {
           "name": "addRegNode",
-          "line": 4557,
+          "line": 4565,
           "signature": "addRegNode(type, x, y, options = {})",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4557"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4565"
         },
         {
           "name": "updateRegViewport",
-          "line": 4581,
+          "line": 4589,
           "signature": "updateRegViewport()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4581"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4589"
         },
         {
           "name": "screenToRegWorld",
-          "line": 4592,
-          "signature": "screenToRegWorld(clientX, clientY)",
-          "publicApi": false,
-          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4592"
-        },
-        {
-          "name": "zoomRegulationAt",
           "line": 4600,
-          "signature": "zoomRegulationAt(nextZoom, clientX, clientY)",
+          "signature": "screenToRegWorld(clientX, clientY)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
           "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4600"
         },
         {
+          "name": "zoomRegulationAt",
+          "line": 4608,
+          "signature": "zoomRegulationAt(nextZoom, clientX, clientY)",
+          "publicApi": false,
+          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4608"
+        },
+        {
+          "name": "regGraphBounds",
+          "line": 4620,
+          "signature": "regGraphBounds(nodes)",
+          "publicApi": false,
+          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4620"
+        },
+        {
+          "name": "regFitScale",
+          "line": 4630,
+          "signature": "regFitScale(width, height, canvas)",
+          "publicApi": false,
+          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4630"
+        },
+        {
+          "name": "appendRegSolution",
+          "line": 4636,
+          "signature": "appendRegSolution(model, before)",
+          "publicApi": false,
+          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4636"
+        },
+        {
           "name": "fitRegulationView",
-          "line": 4612,
+          "line": 4657,
           "signature": "fitRegulationView()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4612"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4657"
         },
         {
           "name": "bindRegCanvasEvents",
-          "line": 4638,
+          "line": 4674,
           "signature": "bindRegCanvasEvents()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4638"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4674"
         },
         {
           "name": "measureRegNodeHeights",
-          "line": 4740,
+          "line": 4776,
           "signature": "measureRegNodeHeights()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4740"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4776"
         },
         {
           "name": "renderRegEditor",
-          "line": 4758,
+          "line": 4794,
           "signature": "renderRegEditor()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4758"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4794"
         },
         {
           "name": "refreshRegPermission",
-          "line": 4804,
+          "line": 4840,
           "signature": "refreshRegPermission()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4804"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4840"
         },
         {
           "name": "guardRegEditing",
-          "line": 4812,
+          "line": 4848,
           "signature": "guardRegEditing(event)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4812"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4848"
         },
         {
           "name": "requestRegLinks",
-          "line": 4823,
+          "line": 4859,
           "signature": "requestRegLinks()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4823"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4859"
         },
         {
           "name": "renderRegDragLinks",
-          "line": 4828,
+          "line": 4864,
           "signature": "renderRegDragLinks()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4828"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4864"
         },
         {
           "name": "renderRegLinks",
-          "line": 4844,
+          "line": 4880,
           "signature": "renderRegLinks()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4844"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4880"
         },
         {
           "name": "setRegSelection",
-          "line": 4901,
+          "line": 4937,
           "signature": "setRegSelection(nodeIds, primaryId = null)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4901"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4937"
         },
         {
           "name": "selectRegNode",
-          "line": 4914,
+          "line": 4950,
           "signature": "selectRegNode(nodeId, options = {})",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4914"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4950"
         },
         {
           "name": "regSignalDisplay",
-          "line": 4930,
+          "line": 4966,
           "signature": "regSignalDisplay(type)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4930"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4966"
         },
         {
           "name": "regSourceSignal",
-          "line": 4985,
+          "line": 5021,
           "signature": "regSourceSignal(type)",
           "publicApi": false,
           "description": "Atelier : lit d’abord les mesures Centurion ; repli hérité pour les usages isolés de la page.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L4985"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5021"
         },
         {
           "name": "compareOperatorValue",
-          "line": 5007,
+          "line": 5043,
           "signature": "compareOperatorValue(params, value)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5007"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5043"
         },
         {
           "name": "resetRegRuntime",
-          "line": 5018,
+          "line": 5054,
           "signature": "resetRegRuntime()",
           "publicApi": false,
           "description": "Atelier : efface les mémoires dynamiques et dernières valeurs des blocs.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5018"
-        },
-        {
-          "name": "initialIntegratorValue",
-          "line": 5024,
-          "signature": "initialIntegratorValue(node)",
-          "publicApi": false,
-          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5024"
-        },
-        {
-          "name": "runtimeStateFor",
-          "line": 5036,
-          "signature": "runtimeStateFor(node)",
-          "publicApi": false,
-          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5036"
-        },
-        {
-          "name": "productUnit",
-          "line": 5041,
-          "signature": "productUnit(inputs)",
-          "publicApi": false,
-          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5041"
-        },
-        {
-          "name": "integratedUnit",
-          "line": 5048,
-          "signature": "integratedUnit(inputUnit, configuredUnit)",
-          "publicApi": false,
-          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5048"
-        },
-        {
-          "name": "evaluateRegulationGraph",
-          "line": 5054,
-          "signature": "evaluateRegulationGraph(dt = 0, advanceDynamicStates = false)",
-          "publicApi": false,
-          "description": "Atelier : évalue les blocs reliés, mémorise les états dynamiques et détecte les cycles algébriques ; retourne signaux, sorties et diagnostics.",
           "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5054"
         },
         {
+          "name": "initialIntegratorValue",
+          "line": 5060,
+          "signature": "initialIntegratorValue(node)",
+          "publicApi": false,
+          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5060"
+        },
+        {
+          "name": "runtimeStateFor",
+          "line": 5072,
+          "signature": "runtimeStateFor(node)",
+          "publicApi": false,
+          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5072"
+        },
+        {
+          "name": "productUnit",
+          "line": 5077,
+          "signature": "productUnit(inputs)",
+          "publicApi": false,
+          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5077"
+        },
+        {
+          "name": "integratedUnit",
+          "line": 5084,
+          "signature": "integratedUnit(inputUnit, configuredUnit)",
+          "publicApi": false,
+          "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5084"
+        },
+        {
+          "name": "evaluateRegulationGraph",
+          "line": 5090,
+          "signature": "evaluateRegulationGraph(dt = 0, advanceDynamicStates = false)",
+          "publicApi": false,
+          "description": "Atelier : évalue les blocs reliés, mémorise les états dynamiques et détecte les cycles algébriques ; retourne signaux, sorties et diagnostics.",
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5090"
+        },
+        {
           "name": "regNodeSignalValue",
-          "line": 5256,
+          "line": 5292,
           "signature": "regNodeSignalValue(node, memo = null)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5256"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5292"
         },
         {
           "name": "formatRegLinkSignal",
-          "line": 5261,
+          "line": 5297,
           "signature": "formatRegLinkSignal(signal)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5261"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5297"
         },
         {
           "name": "updateRegLinkLabels",
-          "line": 5273,
+          "line": 5309,
           "signature": "updateRegLinkLabels()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5273"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5309"
         },
         {
           "name": "updateRegLinkLabelScale",
-          "line": 5282,
+          "line": 5318,
           "signature": "updateRegLinkLabelScale()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5282"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5318"
         },
         {
           "name": "renderRegProperties",
-          "line": 5294,
+          "line": 5330,
           "signature": "renderRegProperties()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5294"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5330"
         },
         {
           "name": "copySelectedRegNode",
-          "line": 5451,
+          "line": 5487,
           "signature": "copySelectedRegNode()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5451"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5487"
         },
         {
           "name": "pasteRegNode",
-          "line": 5470,
+          "line": 5506,
           "signature": "pasteRegNode()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5470"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5506"
         },
         {
           "name": "duplicateSelectedRegNode",
-          "line": 5500,
+          "line": 5536,
           "signature": "duplicateSelectedRegNode()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5500"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5536"
         },
         {
           "name": "deleteSelectedRegNode",
-          "line": 5505,
+          "line": 5541,
           "signature": "deleteSelectedRegNode()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5505"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5541"
         },
         {
           "name": "bindRegNodeEvents",
-          "line": 5525,
+          "line": 5561,
           "signature": "bindRegNodeEvents()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5525"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5561"
         },
         {
           "name": "hasRegPath",
-          "line": 5612,
+          "line": 5648,
           "signature": "hasRegPath(fromId, toId)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5612"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5648"
         },
         {
           "name": "hasDirectRegLink",
-          "line": 5625,
+          "line": 5661,
           "signature": "hasDirectRegLink(fromId, toId, toPort = null)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5625"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5661"
         },
         {
           "name": "regOutputConnected",
-          "line": 5630,
+          "line": 5666,
           "signature": "regOutputConnected(type)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5630"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5666"
         },
         {
           "name": "temperatureChainReady",
-          "line": 5634,
+          "line": 5670,
           "signature": "temperatureChainReady()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5634"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5670"
         },
         {
           "name": "levelChainReady",
-          "line": 5696,
+          "line": 5732,
           "signature": "levelChainReady()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5696"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5732"
         },
         {
           "name": "pressureChainReady",
-          "line": 5719,
+          "line": 5755,
           "signature": "pressureChainReady()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5719"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5755"
         },
         {
           "name": "rodSpeedLaw",
-          "line": 5738,
+          "line": 5774,
           "signature": "rodSpeedLaw(error)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5738"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5774"
         },
         {
           "name": "applyG1Curve",
-          "line": 5747,
+          "line": 5783,
           "signature": "applyG1Curve(params, value)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5747"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5783"
         },
         {
           "name": "applyG2Curve",
-          "line": 5763,
+          "line": 5799,
           "signature": "applyG2Curve(params, loadPct)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5763"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5799"
         },
         {
           "name": "calculateRegulationCommand",
-          "line": 5771,
+          "line": 5807,
           "signature": "calculateRegulationCommand(dt = 0, advanceDynamicStates = false)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5771"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5807"
         },
         {
           "name": "applyRegulationCommand",
-          "line": 5869,
+          "line": 5905,
           "signature": "applyRegulationCommand(dt)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5869"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5905"
         },
         {
           "name": "sumInputCoefficient",
-          "line": 5876,
+          "line": 5912,
           "signature": "sumInputCoefficient(sumNode, sourceNode, fallback)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5876"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5912"
         },
         {
           "name": "calculateLevelRegulationCommand",
-          "line": 5884,
+          "line": 5920,
           "signature": "calculateLevelRegulationCommand(dt = 0, integrate = false)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5884"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5920"
         },
         {
           "name": "applyLevelRegulationCommand",
-          "line": 5921,
+          "line": 5957,
           "signature": "applyLevelRegulationCommand(dt)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5921"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5957"
         },
         {
           "name": "calculatePressureRegulationCommand",
-          "line": 5928,
+          "line": 5964,
           "signature": "calculatePressureRegulationCommand(dt = 0, integrate = false)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5928"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5964"
         },
         {
           "name": "applyPressureRegulationCommand",
-          "line": 5986,
+          "line": 6022,
           "signature": "applyPressureRegulationCommand(dt)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5986"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6022"
         },
         {
           "name": "graphSignal",
-          "line": 5996,
+          "line": 6032,
           "signature": "graphSignal(evaluation, node)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L5996"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6032"
         },
         {
           "name": "firstGraphNode",
-          "line": 6000,
+          "line": 6036,
           "signature": "firstGraphNode(type, predicate = null)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6000"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6036"
         },
         {
           "name": "firstCommonDownstream",
-          "line": 6004,
+          "line": 6040,
           "signature": "firstCommonDownstream(type, sources)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6004"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6040"
         },
         {
           "name": "summarizeRegulationGraph",
-          "line": 6009,
+          "line": 6045,
           "signature": "summarizeRegulationGraph(evaluation)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6009"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6045"
         },
         {
           "name": "applyRegulationGraph",
-          "line": 6064,
+          "line": 6100,
           "signature": "applyRegulationGraph(dt)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6064"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6100"
         },
         {
           "name": "updateRegulationModeUI",
-          "line": 6078,
+          "line": 6114,
           "signature": "updateRegulationModeUI()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6078"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6114"
         },
         {
           "name": "setRegulationEnabled",
-          "line": 6112,
+          "line": 6148,
           "signature": "setRegulationEnabled(enabled, notifyParent = true)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6112"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6148"
         },
         {
           "name": "formatRegLive",
-          "line": 6143,
+          "line": 6179,
           "signature": "formatRegLive(value, digits, unit = \"\")",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6143"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6179"
         },
         {
           "name": "updateRegulationLive",
-          "line": 6147,
+          "line": 6183,
           "signature": "updateRegulationLive()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6147"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6183"
         },
         {
           "name": "drawRodLawChart",
-          "line": 6187,
+          "line": 6223,
           "signature": "drawRodLawChart()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6187"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6223"
         },
         {
           "name": "reset",
-          "line": 6220,
+          "line": 6256,
           "signature": "reset()",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6220"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6256"
         },
         {
           "name": "frame",
-          "line": 6251,
+          "line": 6287,
           "signature": "frame(now)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6251"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6287"
         },
         {
           "name": "centurionDefaultModel",
-          "line": 6497,
+          "line": 6533,
           "signature": "centurionDefaultModel()",
           "publicApi": false,
           "description": "Atelier : construit un canevas étudiant vide, propre au mode regul/protect ; aucune correction automatique.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6497"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6533"
         },
         {
           "name": "receiveCenturionCommand",
-          "line": 6513,
+          "line": 6549,
           "signature": "receiveCenturionCommand(data)",
           "publicApi": false,
           "description": "Fonction interne. Voir le corps et les appels dans le fichier source.",
-          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6513"
+          "url": "https://github.com/vcnamgn/centurionmulti/blob/codex/prepare-multi-session/simulateur/centurion-cc-regul.html#L6549"
         }
       ]
     },
@@ -5177,7 +5201,7 @@
       "source": "docs/CONCEPTION.md",
       "output": "docs/index.html",
       "title": "Conception et API",
-      "sha256": "f48ab0478253d3ef9a70232aab86eb40096be210fbdf62cdf094e4bf75f86ea7"
+      "sha256": "4bbb7c944262791e6e6a4474705cd43a2355d6a454edbea116716f7c2b7ef879"
     }
   ]
 }

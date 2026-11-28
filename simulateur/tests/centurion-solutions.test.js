@@ -88,6 +88,62 @@ test('code incorrect et confirmation : préserver le travail, désactiver la com
   assert.deepEqual(plain(editor.state().links),original.links);
 });
 
+test('la solution 4 ajoute les GV à la température, cadre le tout et permet d’annuler l’ajout',()=>{
+  const editor=surface('regul');
+  const graph=()=>plain(editor.bridge.receive({type:'centurion-editor-save'}).saved.graph);
+  editor.get('openSolutions').fire('click');choose(editor,'temperature');editor.get('solutionsForm').fire('submit');
+  const signals=E.controlSignals(E.make());
+  editor.receive({type:'centurion-editor-enable',enabled:true,signals});
+  const before=graph();
+
+  editor.get('openSolutions').fire('click');choose(editor,'gv','4404');editor.get('solutionsForm').fire('submit');
+  assert.equal(editor.get('solutionsDialog').hasAttribute('open'),false,'aucune confirmation de remplacement');
+  assert.equal(editor.state().enabled,false);
+  const after=graph();
+  assert.equal(after.name,before.name);
+  assert.deepEqual(after.nodes.slice(0,before.nodes.length),before.nodes);
+  assert.deepEqual(after.links.slice(0,before.links.length),before.links);
+  const addedNodes=after.nodes.slice(before.nodes.length);
+  const addedIds=new Set(addedNodes.map(node=>node.id));
+  const addedLinks=after.links.slice(before.links.length);
+  assert.equal(addedIds.size,36);
+  assert.equal(new Set(after.nodes.map(node=>node.id)).size,after.nodes.length);
+  assert.equal(addedLinks.length,32);
+  assert.ok(addedLinks.every(link=>addedIds.has(link.from)&&addedIds.has(link.to)));
+  const canvas=editor.get('logicCanvas');
+  const {x,y,zoom}=after.viewport;
+  for(const el of editor.queryAll('.logic-node')){
+    const left=x+parseFloat(el.style.left)*zoom;
+    const top=y+parseFloat(el.style.top)*zoom;
+    assert.ok(left>=0&&left+118*zoom<=canvas.clientWidth,`${el.dataset.nodeId} visible en largeur`);
+    assert.ok(top>=0&&top+el.offsetHeight*zoom<=canvas.clientHeight,`${el.dataset.nodeId} visible en hauteur`);
+  }
+  editor.receive({type:'centurion-editor-enable',enabled:true,signals});
+  const tick=editor.bridge.receive({type:'centurion-editor-tick',dt:.1,signals});
+  assert.deepEqual(Object.keys(tick.outputs).sort(),['gv1Out','gv2Out','gv3Out','gv4Out','posg']);
+
+  editor.get('undoReg').fire('click');
+  assert.deepEqual({...graph(),savedAt:null},{...before,savedAt:null});
+  editor.get('redoReg').fire('click');
+  assert.deepEqual({...graph(),savedAt:null},{...after,savedAt:null});
+  editor.flushTimers();
+  const saved=JSON.parse(editor.storage.get('centurion-regul-autosave-v1'));
+  assert.deepEqual({...saved,savedAt:null},{...after,savedAt:null});
+});
+
+test('une sortie ARE déjà raccordée garde la priorité après l’ajout des boucles GV',()=>{
+  const existing={format:'SimuREP-Regulation',version:1,name:'Exercice GV1',nodeCounter:2,
+    nodes:[{id:'N1',type:'constant',x:100,y:100,params:{value:25,unit:'%'}},
+      {id:'N2',type:'gv1Out',x:350,y:100}],links:[{from:'N1',to:'N2',toPort:0}]};
+  const editor=surface('regul',{saved:existing});
+  editor.get('openSolutions').fire('click');choose(editor,'gv');editor.get('solutionsForm').fire('submit');
+  assert.equal(editor.state().nodes.filter(node=>node.type==='gv1Out').length,2);
+  assert.match(editor.get('regStatus').textContent,/sorties ARE sont en double/);
+  const tick=editor.bridge.receive({type:'centurion-editor-tick',dt:.1,signals:E.controlSignals(E.make())});
+  assert.equal(tick.outputs.gv1Out,25);
+  assert.equal(Object.keys(tick.outputs).length,4);
+});
+
 test('protection partielle et travail incomplet restaurés sans ajout de PLIN ou ASG',()=>{
   const saved={format:'SimuREP-Regulation',version:1,name:'Mon exercice',nodeCounter:2,
     nodes:[{id:'N1',type:'constant',label:'Essai',x:0,y:0,params:{value:0,unit:'TOR'}},

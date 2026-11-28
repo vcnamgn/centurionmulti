@@ -22,6 +22,33 @@ for(const mode of ['regul','protect']){
     assert.equal(after.graph.nodes[0].x,graph.nodes[0].x);
   });
 }
+test('solution 4 depuis un auxiliaire : le maître reçoit les GV et le schéma initial',()=>{
+  const master=editorSurface('regul');
+  const auxiliary=editorSurface('regul',{shared:true});
+  master.get('openSolutions').click();
+  master.get('solutionCode').value='1300';
+  master.get('solutionsForm').fire('submit');
+  const before=master.bridge.receive({type:'centurion-editor-session'}).graph;
+  auxiliary.bridge.receive({type:'centurion-editor-shared-graph',graph:before,revision:5});
+  auxiliary.bridge.receive({type:'centurion-editor-permission',allowed:true});
+  auxiliary.get('openSolutions').click();
+  for(const tier of auxiliary.queryAll('input[name="solutionTier"]'))tier.checked=tier.value==='gv';
+  auxiliary.get('solutionCode').value='4404';
+  auxiliary.get('solutionsForm').fire('submit');
+  auxiliary.flushTimers();
+  const edit=auxiliary.messages.findLast(message=>message.type==='centurion-editor-shared-edit');
+  assert.equal(edit.revision,5);
+  assert.equal(edit.replace,true);
+  const result=master.bridge.receive({type:'centurion-editor-apply-graph',graph:edit.graph,replace:edit.replace});
+  assert.equal(result.ok,true);
+  const after=master.bridge.receive({type:'centurion-editor-session'}).graph;
+  assert.equal(JSON.stringify(after.nodes.slice(0,before.nodes.length)),JSON.stringify(before.nodes));
+  assert.equal(JSON.stringify(after.links.slice(0,before.links.length)),JSON.stringify(before.links));
+  const outputs=after.nodes.map(node=>node.type).filter(type=>/^gv\dOut$/.test(type));
+  assert.equal(JSON.stringify(outputs),JSON.stringify(['gv1Out','gv2Out','gv3Out','gv4Out']));
+  assert.equal(result.enabled,false);
+});
+
 test('auxiliaire Conduite Auto : le diagramme reçu laisse la bibliothèque personnelle intacte',()=>{
   const saved=A.emptyGraph();saved.name='Personnel';saved.nodes=[A.node('start','personal',100,100)];
   const ui=editorSurface('auto',{saved,shared:true}),personal=ui.storage.get('centurion.conduite-auto.v1');

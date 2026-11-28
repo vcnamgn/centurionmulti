@@ -459,7 +459,7 @@ Le bouton Solutions ouvre des paliers protégés par un code pédagogique. L'aid
 
 Les solutions complètes sont assemblées depuis les deux fichiers `modele-de-regulation.simurep_complet.json` et `modele-de-protection.simurep_complet.json`. Les paramètres existants sont conservés. La correction de régulation ajoute les relais RCI et la chaîne de fermeture des orifices RCV ; les colonnes nécessaires sont espacées. Les chaînes ciblées et paliers de protection sont extraits de ces graphes. Le premier palier de protection exclut la branche IS et la commande ASG. Le deuxième reprend la branche IS, y compris sa demande d'AAR ; seul le troisième ajoute ASG.
 
-Charger une solution remplace le graphe du seul atelier concerné et désactive sa commande. Une confirmation est affichée si le canevas contient déjà des blocs. Annuler retrouve le travail précédent. Les solutions ciblées remplacent le canevas : elles ne s'ajoutent pas au graphe courant. Aucun ordre de protection n'est greffé automatiquement à un nouveau schéma ou à un palier partiel.
+La solution 4 ajoute les quatre boucles de niveau GV en un seul groupe, à droite ou sous les blocs présents selon l’espace disponible. Si un GV a déjà une sortie ARE raccordée, cette sortie reste prioritaire jusqu’à ce que l’étudiant la débranche ou la supprime. Les autres solutions remplacent le graphe de l’atelier et demandent confirmation si le canevas contient déjà des blocs. Chaque chargement désactive la commande de l’atelier concerné et peut être annulé. Aucun ordre de protection n'est greffé automatiquement à un nouveau schéma ou à un palier partiel.
 
 ### Évaluateur de graphes
 
