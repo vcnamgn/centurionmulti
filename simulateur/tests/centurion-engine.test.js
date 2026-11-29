@@ -311,6 +311,30 @@ test('un défaut ARE sur GV1 baisse son niveau sans vider les trois autres', () 
     &&g.waterKg>.95*E.C.gvNominalWaterKg));
 });
 
+test('GV plein : le débordement plafonne le stock et évacue la chaleur sensible', () => {
+  const m=E.make(),g=m.state.gv[0],dt=.1;
+  g.waterKg=E.C.gvMaxWaterKg-1;
+  g.feedKgS=950;
+  m.controls.gvManualFeedPct[0]=100;
+  const oldMass=g.waterKg,oldTemp=g.tempC;
+  const oldEnergy=E.gvThermalCapacityJk(oldMass)*oldTemp;
+  E.step(m,dt);
+  assert.equal(g.waterKg,E.C.gvMaxWaterKg);
+  assert.ok(g.overflowKgS>0);
+  assert.ok(Math.abs(g.waterKg-oldMass-(g.feedKgS-g.steamKgS-g.overflowKgS)*dt)<1e-8);
+  const energyDelta=dt*(g.heatMW*1e6+g.feedKgS*E.C.secondaryCpJkgK*E.C.areFeedTempC
+    -g.steamKgS*g.steamLatentJkg-(g.steamKgS+g.overflowKgS)*E.C.secondaryCpJkgK*oldTemp);
+  assert.ok(Math.abs(g.thermalEnergyJ-oldEnergy-energyDelta)<1e-3);
+  E.advance(m,1);
+  assert.equal(g.waterKg,E.C.gvMaxWaterKg);
+  assert.equal(g.waterMassRateKgS,0);
+  assert.ok(m.state.time>1&&m.state.gv.slice(1).every(other=>other.overflowKgS===0));
+  m.controls.gvManualFeedPct[0]=0;
+  E.advance(m,10);
+  assert.equal(g.overflowKgS,0);
+  assert.ok(g.waterMassRateKgS<0&&g.waterKg<E.C.gvMaxWaterKg);
+});
+
 test('saturation secondaire : points IAPWS-IF97 et consigne GCT-A initiale à 88,6 bar', () => {
   for (const [kelvin, bar] of [[300,0.0353658941],[500,26.3889776],[600,123.443146]])
     assert.ok(Math.abs(E.saturationPressureBar(kelvin-273.15)-bar)<5e-7);
@@ -561,8 +585,8 @@ test('programme de pilotage : rampe 100 → 10 % à 5 % PN/min', () => {
   assert.equal(E.transientDemand('pilotage',1800),10);
 });
 
-test('les six programmes de charge restent numériques sans graphes CC', () => {
-  for (const name of ['temperature', 'down', 'frequency', 'step', 'lowstep', 'pilotage']) {
+test('les programmes de charge restent numériques sans graphes CC', () => {
+  for (const name of Object.keys(E.TRANSIENTS).filter(name => name !== 'off')) {
     const m = E.make();
     E.startTransient(m, name);
     E.advance(m, E.TRANSIENTS[name].duration);

@@ -8,9 +8,9 @@
   const History=typeof module==='object'&&module.exports?require('./centurion-history.js'):window.CenturionHistory;
   const PzrCommands=typeof module==='object'&&module.exports?require('./centurion-cc-pzr.js'):window.CenturionPzrCommands;
   const Auto=typeof module==='object'&&module.exports?require('./centurion-auto.js'):window.CenturionAuto;
-  const FORMAT="Centurion-State",VERSION=1,REVISION="20261016-separated-primary-v13";
+  const FORMAT="Centurion-State",VERSION=1,REVISION="20261129-gv-overflow-v14";
   const MAX_STATE_BYTES=160*1024*1024;
-  const COMPATIBLE_REVISIONS=["20261008-pzr-v2","20261008-pzr-v3","20261008-breche-v4","20261008-gv-breches-v5","20261008-ris-inertie-v6","20261008-gmpp-niveau-v7","20261009-pzr-breche-v8","20261009-consignes-v9","20261009-charge-v10","20261015-equipment-faults-v11","20261016-pzr-energy-v12"];
+  const COMPATIBLE_REVISIONS=["20261008-pzr-v2","20261008-pzr-v3","20261008-breche-v4","20261008-gv-breches-v5","20261008-ris-inertie-v6","20261008-gmpp-niveau-v7","20261009-pzr-breche-v8","20261009-consignes-v9","20261009-charge-v10","20261015-equipment-faults-v11","20261016-pzr-energy-v12","20261016-separated-primary-v13"];
   const LEGACY_REVISION="20261007-state-v1";
   const clone=value=>JSON.parse(JSON.stringify(value));
   function checkJson(value,path="fichier",depth=0){
@@ -73,7 +73,7 @@
       range(u.gvSecondaryBreakAreaCm2[i],0,2000,`Section de brèche GV ${i+1}`);
       if(g.secondaryBreakAreaCm2!==u.gvSecondaryBreakAreaCm2[i])
         throw new Error(`La brèche vapeur du GV ${i+1} et sa commande sont incohérentes.`);
-      for(const key of ["secondaryBreakKgS","secondaryBreakReleasedKg","secondaryBreakEnergyJ"])
+      for(const key of ["secondaryBreakKgS","secondaryBreakReleasedKg","secondaryBreakEnergyJ","overflowKgS"])
         range(g[key],0,1e15,`GV ${i+1}.${key}`);
     });
     for(const name of E.ROD_NAMES)range(s.rods[name],0,260,`Position ${name}`);
@@ -220,7 +220,7 @@
       // et arrêt GMPP déjà mémorisé restent ceux de la partie enregistrée.
       const migrateGv=g=>{
         for(const key of ["secondaryBreakAreaCm2","secondaryBreakKgS",
-          "secondaryBreakReleasedKg","secondaryBreakEnergyJ"])
+          "secondaryBreakReleasedKg","secondaryBreakEnergyJ","overflowKgS"])
           if(g[key]===undefined)g[key]=0;
         if(g.waterMassRateKgS===undefined)g.waterMassRateKgS=g.feedKgS+g.asgKgS-g.steamKgS;
       };

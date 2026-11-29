@@ -77,6 +77,9 @@
   // La conversion hauteur–masse reste linéaire dans cette géométrie d'étude.
   const gvKgPerMetre = 64740 / (gvNarrowBottomM + 0.60 * (gvWideTopM - gvNarrowBottomM));
   const gvNominalWaterKg = gvKgPerMetre * (gvNarrowBottomM + 0.55 * (gvWideTopM - gvNarrowBottomM));
+  // Volume libre total d'étude et masse volumique de référence de l'eau chaude.
+  const gvSecondaryVolumeM3 = 150, gvFullWaterDensityKgM3 = 750;
+  const gvMaxWaterKg = gvSecondaryVolumeM3 * gvFullWaterDensityKgM3;
   const secondaryCpJkgK = 4200, areFeedTempC = 245;
   // Contribution métallique effective d'étude, sans compter une seconde fois
   // l'eau primaire, déjà incluse dans son propre bilan énergétique.
@@ -147,6 +150,7 @@
     coreConductanceMWC: coreExchangeMWC,
     gvConductanceMWCPerUnit: nominalPrimaryHeatMW / (4 * (306.5 - nominalSteamTempC)),
     gvNominalWaterKg, gvKgPerMetre, gvWideTopM, gvNarrowBottomM,
+    gvSecondaryVolumeM3, gvFullWaterDensityKgM3, gvMaxWaterKg,
     gvNominalLevelPct: 55, gvMetalHeatCapacityJk,
     gvHeatCapacityJk: gvMetalHeatCapacityJk + gvNominalWaterKg*secondaryCpJkgK,
     areFeedTempC,
@@ -460,8 +464,13 @@
     const pzrPhase0=thermalPhase(pzrMass0,pzrEnergyJ,s.pressureBar,C.pzrWallHeatCapacityJk);
     const pzrSpecific=cp*pzrPhase0.tempC
       +(pzrPhase0.liquidKg<1?latentHeatJkg(s.pressureBar):0);
+    // La ligne d'expansion contient de l'eau stratifiée entre la branche
+    // chaude et le PZR. Représenter sa température de retour par leur moyenne.
+    // Hors du domaine liquide, conserver l'enthalpie du circulant et son latent.
+    const inletSpecific=s.circulatingVaporMassKg<1e-6&&pzrPhase0.liquidKg>=1
+      ? cp*(s.hotC+pzrPhase0.tempC)/2 : bulkSpecific;
     const evaluate=(p,mp)=>{
-      const dm=mp-pzrMass0,h=dm>=0?bulkSpecific:pzrSpecific;
+      const dm=mp-pzrMass0,h=dm>=0?inletSpecific:pzrSpecific;
       const eb=bulkEnergyJ-dm*h,ep=pzrEnergyJ+dm*h;
       const bulk=circulatingPhase(massKg-mp,eb,p,node.spreadJkg);
       const pzr=thermalPhase(mp,ep,p,C.pzrWallHeatCapacityJk);
@@ -865,7 +874,7 @@
       steamKgS: C.nominalSteamKgSPerGV, dumpKgS: 0,
       secondaryBreakAreaCm2: 0, secondaryBreakKgS: 0,
       secondaryBreakReleasedKg: 0, secondaryBreakEnergyJ: 0,
-      waterMassRateKgS: 0,
+      waterMassRateKgS: 0, overflowKgS: 0,
       heatMW: C.nominalPrimaryHeatMW / 4,
       thermalCapacityJk: C.gvHeatCapacityJk,
       thermalEnergyJ: C.gvHeatCapacityJk*C.steamTempC,
@@ -1114,6 +1123,9 @@
 
   const TRANSIENTS = Object.freeze({
     off: {label:"Aucun", duration:0},
+    plateau80: {label:"100 → 80 %", duration:540, plateauTargetPct:80},
+    plateau40: {label:"100 → 40 %", duration:1020, plateauTargetPct:40},
+    // Les anciennes sauvegardes peuvent encore référencer ce programme.
     temperature: {label:"100 → 50 → 100 %", duration:2400},
     down: {label:"100 → 15 %", duration:2520},
     step: {label:"70 → 100 %", duration:600},
@@ -1122,6 +1134,8 @@
     pilotage: {label:"100 → 10 % · 5 % PN/min", duration:1800}
   });
   function transientDemand(name, elapsed) {
+    const plateauTargetPct=TRANSIENTS[name]?.plateauTargetPct;
+    if (plateauTargetPct!==undefined) return Math.max(plateauTargetPct,100-5*Math.max(0,elapsed)/60);
     if (name === "temperature") {
       if (elapsed <= 300) return 100;
       if (elapsed <= 900) return 100 - (elapsed - 300) * 5 / 60;
@@ -1269,7 +1283,9 @@
       if(area===0){
         const gv=s.gv[index];gv.secondaryBreakKgS=0;
         gv.steamKgS=gv.turbineSteamKgS+gv.dumpKgS;
-        gv.waterMassRateKgS=gv.feedKgS+gv.asgKgS-gv.steamKgS;
+        const netKgS=gv.feedKgS+gv.asgKgS-gv.steamKgS;
+        gv.overflowKgS=gv.waterKg>=C.gvMaxWaterKg?Math.max(0,netKgS):0;
+        gv.waterMassRateKgS=netKgS-gv.overflowKgS;
         s.totalSteamKgS=s.gv.reduce((total,g)=>total+g.steamKgS,0);
       }
       addEvent(s,"incident",area>0
@@ -1877,14 +1893,19 @@
       gv.asgCoolingMW=gv.asgKgS*C.secondaryCpJkgK
         *(oldTempC-C.asgFeedTempC)/1e6;
       gv.areCoolingMW=gv.feedKgS*C.secondaryCpJkgK*(oldTempC-C.areFeedTempC)/1e6;
-      gv.waterKg = Math.max(0,availableWaterKg-gv.steamKgS*dt);
-      gv.waterMassRateKgS=gv.feedKgS+gv.asgKgS-gv.steamKgS;
+      const nextWaterKg=Math.max(0,availableWaterKg-gv.steamKgS*dt);
+      gv.waterKg=Math.min(nextWaterKg,C.gvMaxWaterKg);
+      const overflowKg=nextWaterKg-gv.waterKg;
+      gv.overflowKgS=overflowKg/dt;
+      gv.waterMassRateKgS=overflowKg>0?(gv.waterKg-oldWaterKg)/dt:gv.feedKgS+gv.asgKgS-gv.steamKgS;
       Object.assign(gv, gvLevels(gv.waterKg));
       gv.thermalCapacityJk=gvThermalCapacityJk(gv.waterKg);
       // U = (M_eau*Cp + C_métal)*T. La vapeur emporte Cp*T + Lv,
-      // ARE et ASG apportent Cp*T_alimentation. La même chaleur primaire–GV
+      // Le débordement liquide emporte Cp*T. ARE et ASG apportent Cp*T_alimentation.
+      // La même chaleur primaire–GV
       // est retirée au primaire et ajoutée ici, une seule fois.
-      const outgoingJ=gv.steamKgS*(C.secondaryCpJkgK*oldTempC+gv.steamLatentJkg)*dt;
+      const outgoingJ=gv.steamKgS*(C.secondaryCpJkgK*oldTempC+gv.steamLatentJkg)*dt
+        +overflowKg*C.secondaryCpJkgK*oldTempC;
       const energyJ=oldEnergyJ+gv.heatMW*1e6*dt+incomingJ-outgoingJ;
       gv.tempC = clamp(energyJ/gv.thermalCapacityJk,20,330);
       gv.thermalEnergyJ=gv.thermalCapacityJk*gv.tempC;

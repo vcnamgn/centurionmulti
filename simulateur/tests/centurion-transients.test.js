@@ -44,7 +44,7 @@ test('PTUR manuelle : plafond/arrêt prioritaires et programme annule la cible m
 });
 
 test('les programmes finis libèrent PTUR à leur dernière consigne ; seul le suivi de charge boucle',()=>{
-  for(const name of ['temperature','down','step','lowstep','pilotage']){
+  for(const name of ['plateau80','plateau40','temperature','down','step','lowstep','pilotage']){
     const m=E.make(),u=m.controls,s=m.state;
     s.demandPct=E.transientDemand(name,0);
     E.startTransient(m,name);
@@ -66,6 +66,31 @@ test('les programmes finis libèrent PTUR à leur dernière consigne ; seul le s
   assert.equal(m.controls.transientPhase,'run');
   assert.ok(Math.abs(m.state.demandPct-70)<0.01,'deuxième cycle du suivi de charge');
   assert.equal(E.isTransientActive(m),true);
+});
+
+test('premier programme : rampe 100 → 80 % en quatre minutes puis cinq minutes de palier',()=>{
+  const html=fs.readFileSync(path.resolve(__dirname,'../centurion.html'),'utf8');
+  assert.match(html,/<div class="program-choices">\s*<button class="program-choice active" data-program="plateau80">/);
+  assert.match(html,/<select id="transientSelect"[^>]*><option value="plateau80">/);
+  assert.equal(E.transientDemand('plateau80',0),100);
+  assert.equal(E.transientDemand('plateau80',60),95);
+  assert.equal(E.transientDemand('plateau80',120),90);
+  assert.equal(E.transientDemand('plateau80',240),80);
+  assert.equal(E.transientDemand('plateau80',540),80);
+  assert.equal(E.TRANSIENTS.plateau80.duration,540);
+});
+
+test('deuxième programme : rampe 100 → 40 % en douze minutes puis cinq minutes de palier',()=>{
+  const html=fs.readFileSync(path.resolve(__dirname,'../centurion.html'),'utf8');
+  const presets=Array.from(html.matchAll(/<button class="program-choice[^"]*" data-program="([^"]+)"/g),match=>match[1]);
+  assert.deepEqual(presets.slice(0,2),['plateau80','plateau40']);
+  assert.ok(!presets.includes('temperature'));
+  assert.match(html,/<option value="plateau40">/);
+  assert.equal(E.transientDemand('plateau40',0),100);
+  assert.equal(E.transientDemand('plateau40',360),70);
+  assert.equal(E.transientDemand('plateau40',720),40);
+  assert.equal(E.transientDemand('plateau40',1020),40);
+  assert.equal(E.TRANSIENTS.plateau40.duration,1020);
 });
 
 test('pause et reprise figent le programme seul ; interruption rend PTUR manuelle sans saut',()=>{

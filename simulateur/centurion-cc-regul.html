@@ -1602,6 +1602,8 @@
                 <button class="palette-item" type="button" data-block-type="curve" data-special-curve="nref">NREF<br>Programme niveau</button>
                 <button class="palette-item" type="button" data-block-type="curve" data-special-curve="g1">G1<br>Correction écart</button>
                 <button class="palette-item" type="button" data-block-type="curve" data-special-curve="g2">G2<br>Gain de charge</button>
+                <button class="palette-item regul-only" type="button" data-block-type="curve" data-special-curve="g3">G3<br>Courbe d’étude</button>
+                <button class="palette-item regul-only" type="button" data-block-type="curve" data-special-curve="rodSpeed">Vitesse R<br>pas/min</button>
               </div>
             </div>
             <div class="palette-group output-palette">
@@ -3489,7 +3491,11 @@
             { x: 75, y: 1.3333333333333333 }, { x: 100, y: 1 }, { x: 126, y: 1 }
           ]
         }
-      }
+      },
+      g3: JSON.parse($("solutionDataGcp").textContent).nodes
+        .find(node => node.type === "curve" && node.params.curveRole === "g3"),
+      rodSpeed: JSON.parse($("solutionDataTemperature").textContent).nodes
+        .find(node => node.type === "curve" && node.params.curveRole === "rodSpeed")
     };
     const cloneRegParams = params => JSON.parse(JSON.stringify(params || {}));
     function specialCurveNodeOptions(kind) {
@@ -4267,7 +4273,7 @@
       const p = node.params || {};
       if (node.type === "curve") {
         const points = normalizedCurvePoints(p);
-        return `${points.length} points · interpolation linéaire`;
+        return points.length ? `${points.length} points · interpolation linéaire` : "À paramétrer";
       }
       if (node.type === "constant") return `${fmt(p.value, 1)}${p.unit ? ` ${p.unit}` : ""}`;
       if (node.type === "affine") {
@@ -4336,6 +4342,11 @@
       };
       if (node.type === "curve") {
         const points = normalizedCurvePoints(p);
+        if (!points.length) return {
+          formula: "S = E1",
+          transfer: "Ajoutez des points à la table pour définir la courbe. Tant que la table est vide, la sortie suit l’entrée.",
+          code: "S = E1;"
+        };
         const table = points.map((point, index) => `P${index + 1}=(${jsNumber(point.x)} ; ${jsNumber(point.y)})`).join(" · ");
         return {
           formula: `S = interp_lin(E1, table)\n${table}`,
@@ -5476,9 +5487,10 @@
       if (addCurvePoint) addCurvePoint.addEventListener("click", () => {
         const before = regStateSnapshot(true);
         const points = normalizedCurvePoints(node.params);
-        const last = points[points.length - 1] || { x: 0, y: 0 };
-        const previous = points[points.length - 2] || { x: last.x - 1, y: last.y };
-        node.params.points = points.concat({ x: last.x + Math.max(1, last.x - previous.x), y: last.y });
+        const last = points.at(-1);
+        const previous = points.at(-2);
+        const step = previous ? Math.max(1, last.x - previous.x) : 1;
+        node.params.points = points.concat(last ? { x: last.x + step, y: last.y } : { x: 0, y: 0 });
         renderRegEditor();
         recordRegMutation(before, "Point de courbe ajouté");
       });
@@ -6650,6 +6662,9 @@
         centurionInput=data;
         if(data.signals?.posgInternalPct)s.rods=Number(data.signals.posgInternalPct[0]);
         setRegulationEnabled(Boolean(data.enabled), false);return;
+      }
+      if(data.type==="centurion-editor-refresh"){
+        updateRegulationLive();return;
       }
       if(data.type!=="centurion-editor-tick")return;
       if(REG_SHARED_AUX)return;

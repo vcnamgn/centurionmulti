@@ -36,6 +36,33 @@ test('vapeur circulante : zéro au nominal malgré la bulle PZR, et alpha volumi
   }
 });
 
+test('ligne d’expansion : aller-retour de R, remontée de la pression et fermeture des bilans',()=>{
+  const m=E.make(),s=m.state,dt=.1;
+  const startPressure=s.pressureBar,startVapor=s.pzrVaporMassKg;
+  const advance=seconds=>{
+    for(let i=0;i<seconds/dt;i++){
+      const pressure=s.pressureBar,energy=s.primaryEnergyJ,mass=s.primaryMassKg;
+      E.step(m,dt);
+      near(s.primaryEnergyJ-energy,energyRate(E,s,pressure)*dt,.002);
+      near(s.primaryMassKg-mass,E.primaryMassBalance(s).netKgS*dt,1e-7);
+    }
+  };
+
+  m.controls.rManualPas=220;
+  advance(30);
+  const coldPressure=s.pressureBar,coldVapor=s.pzrVaporMassKg,coldLevel=s.pzrLevelPct;
+  assert.ok(coldPressure<startPressure-1);
+  assert.ok(coldVapor>startVapor);
+
+  m.controls.rManualPas=233;
+  advance(120);
+  assert.equal(s.rods.R,233);
+  assert.ok(s.pzrLevelPct>coldLevel);
+  assert.ok(s.pzrVaporMassKg<coldVapor);
+  assert.ok(s.pressureBar>(coldPressure+startPressure)/2,
+    `la pression retrouve plus de la moitié de l’écart initial : ${s.pressureBar} bar`);
+});
+
 test('PZR séparé : chauffage après saturation, hausse de pression et température PZR distincte du CPP',()=>{
   const off=saturatedPlant(0,0),on=saturatedPlant(0,2160);
   E.advance(off,120);E.advance(on,120);

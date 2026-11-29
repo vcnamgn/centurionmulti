@@ -603,3 +603,23 @@ test('CC par messages : attendre les réponses avant le pas suivant, Pause et R�
   page.click('resetButton');flush();assert.equal(model.state.time,0,'les réponses de la partie précédente sont ignorées');
   page.frame(200);assert.equal(model.state.time,0);
 });
+
+test('CC par messages : les valeurs des liaisons se rafraîchissent pendant les sous-pas accélérés',()=>{
+  for(const [speed,regulated] of [[5,true],[200,true],[200,false]]){
+    const {page,regul,flush}=connectedApplication({svgUpdates:false});
+    if(regulated){page.click('toggleRegulationSynoptic');flush();}
+    const {nodes,links}=regul.state();
+    const ptur=nodes.find(node=>node.type==='ptur');
+    const linkIndex=links.findIndex(link=>link.from===ptur.id);
+    const displayed=()=>regul.query(`[data-reg-link-index="${linkIndex}"]`).textContent;
+    assert.match(displayed(),/100,0/);
+    page.get('simSpeed').value=String(speed);page.get('simSpeed').fire('change');
+    page.get('turbineRateInput').value='instant';page.get('turbineRateInput').fire('change');
+    page.get('demandInput').value='80';page.get('demandInput').fire('input');
+    page.click('runButton');page.frame(150);flush();
+    assert.match(displayed(),/80,0/,`×${speed}, CC-RÉGUL ${regulated?'actif':'en observation'}`);
+    page.get('demandInput').value='70';page.get('demandInput').fire('input');
+    page.frame(150);flush();
+    assert.match(displayed(),/70,0/);
+  }
+});

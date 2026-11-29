@@ -368,7 +368,7 @@ V_circulant(P, M, U) = V_cuve_branches_faisceaux
 V_PZR(P, M, U) = V_pressuriseur
 ```
 
-Les énergies reçoivent les sources et les enthalpies réellement transportées. Un transfert de masse par la ligne d'expansion emporte l'énergie spécifique du volume donneur : la même énergie quitte un nœud et entre dans l'autre. Une recherche implicite de pression, avec répartition de masse entre volumes, ferme les deux capacités. Les injections et la brèche agissent sur le primaire circulant ; les soupapes et chaufferettes sur le PZR. Les aspersions déplacent de la chaleur du PZR vers le circulant et ne constituent pas une perte d'énergie externe.
+Les énergies reçoivent les sources et les enthalpies transportées. Quand l’eau liquide rentre dans le PZR par la ligne d’expansion, sa température effective est la moyenne de la branche chaude et de l’eau du PZR. Cette approximation représente l’effet de la stratification de la ligne sans lui attribuer un stock thermique séparé. En sens inverse, l’eau sort à la température du PZR. Lorsque le circulant contient de la vapeur ou que le PZR ne contient pratiquement plus de liquide, le transfert conserve la loi d’enthalpie du volume donneur, dont la composante latente. Dans chaque cas, la même énergie quitte un nœud et entre dans l’autre. Une recherche implicite de pression, avec répartition de masse entre volumes, ferme les deux capacités. Les injections et la brèche agissent sur le primaire circulant ; les soupapes et chaufferettes sur le PZR. Les aspersions déplacent de la chaleur du PZR vers le circulant et ne constituent pas une perte d'énergie externe.
 
 Le bilan global indépendant des transferts internes est :
 

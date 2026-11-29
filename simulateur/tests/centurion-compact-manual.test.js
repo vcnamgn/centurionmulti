@@ -11,6 +11,27 @@ vm.runInContext(startup.slice(startup.indexOf('function application('),startup.i
 const plain=x=>JSON.parse(JSON.stringify(x));
 const pageFor=m=>ctx.application(app,null,{...E,make:()=>m});
 
+test('ARE manuelle avec CC-RÉGUL si la sortie du GV est libre',()=>{
+  const m=E.make(),page=pageFor(m),container=page.get('gvFeedControls');
+  const are1=page.query('input[data-kind="manual"][data-gv="1"]');
+  const are2=page.query('input[data-kind="manual"][data-gv="2"]');
+  page.click('toggleRegulationSynoptic');
+  assert.equal(are1.disabled,false);
+
+  m.controls.gvGraphFeedPct[0]=0;
+  page.get('gctaOpeningPressure').fire('input');
+  assert.equal(are1.disabled,true,'une demande automatique à 0 % pilote encore l’ARE');
+  assert.equal(are2.disabled,false);
+  are2.value='0';container.fire('input',{target:are2});
+  assert.equal(m.controls.gvManualFeedPct[1],0);
+  assert.equal(Number(are2.value),0);
+
+  m.controls.gvGraphFeedPct[0]=null;
+  page.get('gctaOpeningPressure').fire('input');
+  assert.equal(are1.disabled,false);
+  assert.equal(Number(are1.value),m.controls.gvManualFeedPct[0]);
+});
+
 test('pupitre GV : VVP TOR, position réalisée en transit et ARE réalisée → visée',()=>{
   const m=E.make(),page=pageFor(m),container=page.get('gvFeedControls');
   for(let n=1;n<=4;n++){

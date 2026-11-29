@@ -53,6 +53,33 @@ test('bibliothèques CC : rôles colorés, positions accessibles et sorties regr
   }
 });
 
+test('courbes spéciales : G3 ajoute la courbe d’étude de début de campagne',()=>{
+  const cc=editorSurface('regul');
+  cc.query('[data-special-curve="g3"]').click();
+  const [curve]=cc.state().nodes;
+  assert.equal(curve.type,'curve');
+  assert.equal(curve.label,"Courbe G3 d'étude");
+  const {curveRole,xUnit,yUnit,points}=curve.params;
+  assert.deepEqual([curveRole,xUnit,yUnit],['g3','% PN','pas']);
+  assert.deepEqual(Array.from(points,({x,y})=>[x,y]),E.G3.debut);
+});
+
+test('palette : Vitesse R reprend la solution et Courbe libre reste paramétrable',()=>{
+  const cc=editorSurface('regul');
+  assert.ok(!cc.query('[data-special-curve="blank"]'));
+  cc.query('[data-special-curve="rodSpeed"]').click();
+  cc.query('[data-block-type="curve"]').click();
+  const [speed,free]=cc.state().nodes;
+  const solution=JSON.parse(cc.get('solutionDataTemperature').textContent);
+  const reference=solution.nodes.find(n=>n.params.curveRole==='rodSpeed');
+  assert.equal(speed.label,'Vitesse R · pas/min');
+  assert.deepEqual(JSON.parse(JSON.stringify(speed.params)),reference.params);
+  assert.equal(free.label,'Courbe libre');
+  assert.equal(free.type,'curve');
+  assert.equal(free.params.curveRole,'generic');
+  assert.equal(free.params.points.length,2);
+});
+
 test('régulation CB : entrées moteur → graphe → dilution/borication réelles, sans débit supplémentaire',()=>{
   const model=E.make();model.controls.protectionsEnabled=false;
   model.state.rods.R=210;model.state.g3Count=615;model.controls.gcpCalibrationPct=4.2;

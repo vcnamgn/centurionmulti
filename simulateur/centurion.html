@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="centurion-relay" content="off">
   <title>Centurion · Simulateur REP 1300 pédagogique</title>
-  <link rel="stylesheet" href="centurion.css?v=20261018-final1">
+  <link rel="stylesheet" href="centurion.css?v=20261129-logs-filtres">
 </head>
 <body>
   <header class="topbar">
@@ -141,6 +141,7 @@
             <div class="instrument-grid">
               <div class="instrument secondary"><span><strong>104MP</strong> Pression GV</span><output id="boardGvPressure">65,0 bar</output></div>
               <div class="instrument secondary"><span><strong>105MN</strong> Niveau GV</span><output id="boardGvLevel">55,0 %</output></div>
+              <div class="instrument info" title="Débit ARE + débit ASG − débit vapeur total − débordement"><span>Bilan d’eau GV</span><output id="boardGvWaterBalance">0,0 kg/s</output><small id="boardGvOverflow" hidden>Débordement</small></div>
               <div class="instrument secondary"><span><strong>ARE101MD</strong> Débit ARE</span><output id="boardFeed">530 kg/s</output></div>
               <div class="instrument secondary"><span><strong>ASG101MD</strong> Débit ASG</span><output id="boardAsg">0,0 kg/s</output></div>
               <div class="instrument secondary"><span><strong>VAP1</strong> Débit vapeur total</span><output id="boardSteam">530 kg/s</output></div>
@@ -151,6 +152,7 @@
               <div class="instrument secondary"><span><strong>MT3</strong> Vapeur GV</span><output id="boardGvTemp">280,9 °C</output></div>
               <div class="instrument secondary"><span><strong>MT4</strong> Eau alimentaire</span><output id="boardFeedTemp">245 °C</output></div>
             </div>
+            <p id="boardGvLevelRange" class="balance-foot" hidden></p>
           </section>
           <section class="instrument-section"><h3>Informations calculées</h3>
             <div class="instrument-grid">
@@ -362,12 +364,12 @@
     </section>
 
     <section class="view" id="view-regulation">
-      <iframe id="regulationEditor" class="logic-editor-frame" src="centurion-cc-regul.html?mode=regul&amp;v=20261128-solution4&amp;shared=0" title="Éditeur CC-RÉGUL"></iframe>
+      <iframe id="regulationEditor" class="logic-editor-frame" src="centurion-cc-regul.html?mode=regul&amp;v=20261129-cc-live&amp;shared=0" title="Éditeur CC-RÉGUL"></iframe>
     </section>
 
     <section class="view" id="view-protection">
       <div class="protection-toolbar"><label class="inline-check"><input id="protectionsEnabled" type="checkbox" checked> Protection active</label><label class="inline-check"><input id="risEnabled" type="checkbox" checked> RIS disponible</label><button class="button button-danger" id="forceTrip">Forcer l’AAR</button><button class="button button-primary" id="forceRis">Forcer l’IS</button><span class="badge" id="protectionState">Surveillance</span></div>
-      <iframe id="protectionEditor" class="logic-editor-frame" src="centurion-cc-regul.html?mode=protect&amp;v=20261018-final1&amp;shared=0" title="Éditeur CC-PROTECT"></iframe>
+      <iframe id="protectionEditor" class="logic-editor-frame" src="centurion-cc-regul.html?mode=protect&amp;v=20261129-cc-live&amp;shared=0" title="Éditeur CC-PROTECT"></iframe>
       <div id="signalCards" class="signal-grid"></div>
       <div class="control-grid two-col">
         <section class="card"><h2>Chaîne RIS</h2><div class="form-row thresholds">
@@ -429,14 +431,15 @@
       <div class="program-layout">
         <aside class="card"><h2>Scénarios préétablis</h2>
           <div class="program-choices">
-            <button class="program-choice active" data-program="temperature"><strong>1 · Diagnostic température</strong><span>100–50–100 % · rampes 5 % PN/min</span></button>
-            <button class="program-choice" data-program="down"><strong>2 · Niveau et pression</strong><span>100 → 15 % · palier bas</span></button>
-            <button class="program-choice" data-program="step"><strong>3 · Challenge dépassement</strong><span>70 → 100 % en 15 s</span></button>
-            <button class="program-choice" data-program="lowstep"><strong>4 · Îlotage économe</strong><span>25 → 5 % · palier bas</span></button>
-            <button class="program-choice" data-program="frequency"><strong>5 · Suivi de charge</strong><span>Paliers, rampes et échelons répétés</span></button>
-            <button class="program-choice" data-program="pilotage"><strong>6 · Diagramme de pilotage</strong><span>100 → 10 % à 5 % PN/min · activer CC-RÉGUL pour suivre G3</span></button>
+            <button class="program-choice active" data-program="plateau80"><strong>1 · Palier à 80 %</strong><span>100 → 80 % à 5 % PN/min · 5 min de palier</span></button>
+            <button class="program-choice" data-program="plateau40"><strong>2 · Palier à 40 %</strong><span>100 → 40 % à 5 % PN/min · 5 min de palier</span></button>
+            <button class="program-choice" data-program="down"><strong>3 · Niveau et pression</strong><span>100 → 15 % · palier bas</span></button>
+            <button class="program-choice" data-program="step"><strong>4 · Challenge dépassement</strong><span>70 → 100 % en 15 s</span></button>
+            <button class="program-choice" data-program="lowstep"><strong>5 · Îlotage économe</strong><span>25 → 5 % · palier bas</span></button>
+            <button class="program-choice" data-program="frequency"><strong>6 · Suivi de charge</strong><span>Paliers, rampes et échelons répétés</span></button>
+            <button class="program-choice" data-program="pilotage"><strong>7 · Diagramme de pilotage</strong><span>100 → 10 % à 5 % PN/min · activer CC-RÉGUL pour suivre G3</span></button>
           </div>
-          <select id="transientSelect" class="hidden-control" aria-hidden="true"><option value="temperature">Température</option><option value="down">Niveau</option><option value="step">Dépassement</option><option value="lowstep">Îlotage</option><option value="frequency">Suivi de charge</option><option value="pilotage">Diagramme de pilotage</option></select>
+          <select id="transientSelect" class="hidden-control" aria-hidden="true"><option value="plateau80">Palier à 80 %</option><option value="plateau40">Palier à 40 %</option><option value="down">Niveau</option><option value="step">Dépassement</option><option value="lowstep">Îlotage</option><option value="frequency">Suivi de charge</option><option value="pilotage">Diagramme de pilotage</option></select>
           <div class="button-row" role="group" aria-label="Commandes du programme">
             <button class="button button-primary transport-button" id="startTransient" aria-label="Démarrer ce programme" title="Démarrer ce programme"><svg class="transport-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg></button>
             <button class="button transport-button" id="pauseTransient" aria-label="Pause du programme" title="Pause du programme" disabled><svg class="transport-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5ZM14 4h5v16h-5Z"/></svg></button>
@@ -446,7 +449,7 @@
           <div class="button-row"><button class="button" id="stopTransient">Revenir à 100 %</button></div>
           <p class="hint">Pause maintient PTUR pendant que la simulation continue. Interrompre rend PTUR manuelle à sa valeur courante. Seul Suivi de charge boucle.</p>
         </aside>
-        <section class="card"><h2 id="programTitle">Diagnostic température</h2>
+        <section class="card"><h2 id="programTitle">1 · Palier à 80 %</h2>
           <div class="program-stats"><div><span>Consigne PDEM</span><strong id="programDemand">100 %</strong></div><div><span>Temps du programme</span><strong id="programElapsed">00:00</strong></div><div><span>Puissance réseau</span><strong id="programElectric">1 300 MWe</strong></div></div>
           <canvas id="loadProgramChart" width="900" height="340" aria-label="Aperçu et progression du programme de charge"></canvas>
           <div id="transientReadout" class="detail-grid"></div>
@@ -629,7 +632,7 @@ dM_liquide/dt = dM_CPP/dt − dM_vapeur/dt</code></pre>
 U_total = U_circulant + U_PZR + référence_constante
 V_circulant(P, M, U) = V_cuve_branches_faisceaux
 V_PZR(P, M, U) = V_pressuriseur</code></pre>
-<p>Les énergies reçoivent les sources et les enthalpies réellement transportées. Un transfert de masse par la ligne d&#39;expansion emporte l&#39;énergie spécifique du volume donneur : la même énergie quitte un nœud et entre dans l&#39;autre. Une recherche implicite de pression, avec répartition de masse entre volumes, ferme les deux capacités. Les injections et la brèche agissent sur le primaire circulant ; les soupapes et chaufferettes sur le PZR. Les aspersions déplacent de la chaleur du PZR vers le circulant et ne constituent pas une perte d&#39;énergie externe.</p>
+<p>Les énergies reçoivent les sources et les enthalpies transportées. Quand l’eau liquide rentre dans le PZR par la ligne d’expansion, sa température effective est la moyenne de la branche chaude et de l’eau du PZR. Cette approximation représente l’effet de la stratification de la ligne sans lui attribuer un stock thermique séparé. En sens inverse, l’eau sort à la température du PZR. Lorsque le circulant contient de la vapeur ou que le PZR ne contient pratiquement plus de liquide, le transfert conserve la loi d’enthalpie du volume donneur, dont la composante latente. Dans chaque cas, la même énergie quitte un nœud et entre dans l’autre. Une recherche implicite de pression, avec répartition de masse entre volumes, ferme les deux capacités. Les injections et la brèche agissent sur le primaire circulant ; les soupapes et chaufferettes sur le PZR. Les aspersions déplacent de la chaleur du PZR vers le circulant et ne constituent pas une perte d&#39;énergie externe.</p>
 <p>Le bilan global indépendant des transferts internes est :</p>
 <pre><code>ΔU_total = [Q_cœur + Q_GMPP − Q_GV + P_chaufferettes − P_passif] × Δt
           + enthalpies des injections − enthalpies des rejets</code></pre>
@@ -838,7 +841,27 @@ node scripts/check-docs.mjs</code></pre>
         <section class="card"><h2>Sources et statut</h2><ul class="sources"><li><a href="references.html#ref-02" target="_blank" rel="noopener">Exploitation des cœurs REP</a> : EP-RGL4 et G3 (pages PDF 185–188), chaînes de protection et SPIN (205–217).</li><li>Tableau 11 FXY(z) SPIN en DDC fourni par l'utilisateur : configurations grappées, cotes 1 à 31. La transposition aux 32 mailles et la sélection locale sont des hypothèses d'étude.</li><li><a href="references.html#ref-03" target="_blank" rel="noopener">Marguet</a> : comptage des pas de groupe (§5.4.4, pages PDF 616–622).</li><li>Note REF-01 : accumulateurs RIS (§4.11, page PDF 45), domaine AN/RRA, paramètres PZR et températures nominales. Table ASG symétrique et croquis inventaire/P–T fournis par l’utilisateur. Volumes équivalents CPP, puisard et courbes des pompes RIS restent des hypothèses d’étude.</li><li>La méthode détaillée, les équations et les limites de validité sont décrites dans Modèle → Détails et la <a href="METHODE-CENTURION.html" target="_blank" rel="noopener">méthode détaillée</a>.</li></ul></section>
       </div></div>
     </section>
-    <section class="view" id="view-logs"><div class="panel-head"><div><h1>Logs</h1><p>Événements marquants · 12 essais physiques et 160 événements de séance au maximum, en mémoire.</p></div><button class="button" id="exportLogs">Exporter les logs JSON</button></div><div class="logs-layout"><section class="card"><h2>Simulation physique</h2><div id="physicalLogs"></div></section><section class="card"><h2>Séance et connexion</h2><ol id="sessionLogs"></ol></section></div></section>
+    <section class="view" id="view-logs">
+      <div class="panel-head">
+        <div><h1>Logs</h1><p>Apparitions et disparitions des alarmes · 12 essais physiques conservés en mémoire.</p></div>
+        <button class="button" id="exportLogs">Exporter les logs JSON</button>
+      </div>
+      <div class="logs-layout">
+        <section class="card">
+          <h2>Simulation physique</h2>
+          <fieldset class="physical-log-filters">
+            <legend>Types d’événements affichés</legend>
+            <div class="physical-log-actions">
+              <button class="button" id="physicalLogShowAll" type="button">Tout afficher</button>
+              <button class="button" id="physicalLogShowAlarms" type="button">Alarmes seules</button>
+            </div>
+            <div id="physicalLogFilters" class="physical-log-choices"></div>
+          </fieldset>
+          <div id="physicalLogs"></div>
+        </section>
+        <section class="card"><h2>Séance et connexion</h2><ol id="sessionLogs"></ol></section>
+      </div>
+    </section>
   </main>
   <div id="coreDamageCountdown" class="core-damage-countdown" role="status" aria-live="polite" hidden><strong>Risque de cœur fondu</strong><b id="coreDamageSeconds">5</b><span id="coreDamageReason"></span><small>Temps réel ×1 · corriger la situation avant la fin du décompte</small></div>
   <div id="scenarioEnd" class="scenario-end" role="status" hidden><strong id="scenarioEndTitle"></strong><span id="scenarioEndReason"></span><button id="openCertificate" class="button">Créer un certificat</button><small>Fin de scénario · Réinitialiser pour recommencer</small></div>
@@ -850,15 +873,15 @@ node scripts/check-docs.mjs</code></pre>
     <img id="certificatePreview" class="certificate-preview" alt="Aperçu du certificat de fin de simulation" hidden>
   </dialog>
   <script src="vendor/html2canvas-1.4.1.min.js"></script>
-  <script src="centurion-engine.js?v=20261016-separated1"></script>
+  <script src="centurion-engine.js?v=20261129-palier40"></script>
   <script src="centurion-history.js?v=20261016-separated1"></script>
   <script src="centurion-cc-pzr.js?v=20261009-pt-probe"></script>
   <script src="centurion-auto.js?v=20261018-final1"></script>
-  <script src="centurion-state.js?v=20261016-separated1"></script>
+  <script src="centurion-state.js?v=20261129-gv-overflow"></script>
   <script src="centurion-certificate.js?v=20261016-pt-fine"></script>
 <script src="centurion-share.js?v=20261018-final1"></script>
-<script src="centurion-logs.js?v=20261018-final1"></script>
+<script src="centurion-logs.js?v=20261129-logs-filtres"></script>
 <script src="centurion-session-controls.js?v=20261018-final1"></script>
-<script src="centurion-app.js?v=20261018-final1"></script>
+<script src="centurion-app.js?v=20261129-cc-live"></script>
 </body>
 </html>

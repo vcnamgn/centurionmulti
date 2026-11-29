@@ -6,6 +6,23 @@ const ui={speed:200,diagram:'inventory',selectedGv:2,activeView:'synoptiques',hi
 const snapshot=editor=>editor.bridge.receive({type:'centurion-editor-save'}).saved;
 const plain=value=>JSON.parse(JSON.stringify(value));
 
+test('état GV : sauvegarde du débordement et reprise d’un ancien stock au-dessus du plafond',()=>{
+  const m=E.make(),g=m.state.gv[0];
+  g.waterKg=E.C.gvMaxWaterKg+100;
+  const editors={regul:snapshot(editorSurface()),protect:snapshot(editorSurface('protect'))};
+  const raw=State.write(E,m,editors,ui,null);
+  raw.engineRevision='20261016-separated-primary-v13';
+  for(const gv of raw.model.state.gv)delete gv.overflowKgS;
+  const loaded=State.read(E,raw).model;
+  assert.equal(loaded.state.gv[0].waterKg,g.waterKg);
+  assert.equal(loaded.state.gv[0].overflowKgS,0);
+  E.step(loaded,.1);
+  assert.equal(loaded.state.gv[0].waterKg,E.C.gvMaxWaterKg);
+  assert.ok(loaded.state.gv[0].overflowKgS>0);
+  const roundTrip=State.read(E,State.write(E,loaded,editors,ui,null));
+  assert.deepEqual(roundTrip.model,plain(loaded));
+});
+
 test('pression/brèche v8 : les archives v7 gardent les masses, états CC et historiques à la reprise',()=>{
   const m=E.make();E.initiate(m,'break',{areaCm2:300});E.advance(m,3);
   const editors={regul:snapshot(editorSurface()),protect:snapshot(editorSurface('protect'))};

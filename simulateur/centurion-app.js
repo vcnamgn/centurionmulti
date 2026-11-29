@@ -61,10 +61,10 @@
     {id:"boardPower",tag:"POW1",unit:"% PN",limits:[null,null,102,109],value:s=>s.powerPct},
     {id:"boardPressure",tag:"002MP",unit:"bar",limits:[130,150,160,165],value:s=>s.pressureBar},
     {id:"boardPzrLevel",tag:"003MN",unit:"%",limits:[15,20,70,80],value:s=>s.pzrLevelPct},
-    {id:"boardHot",tag:"101MT",unit:"°C",limits:[null,null,335,345],value:(s,g,l)=>l.hotC},
-    {id:"boardCold",tag:"102MT",unit:"°C",limits:[null,null,300,310],value:(s,g,l)=>l.coldC},
-    {id:"boardGvPressure",tag:"104MP",unit:"bar",limits:[null,null,85,90],value:(s,g)=>g.pressureBar},
-    {id:"boardGvLevel",tag:"105MN",unit:"%",limits:[15,25,75,85],value:(s,g)=>g.levelPct},
+    {id:"boardHot",tag:"101MT",perLoop:true,unit:"°C",limits:[null,null,335,345],value:(s,g,l)=>l.hotC},
+    {id:"boardCold",tag:"102MT",perLoop:true,unit:"°C",limits:[null,null,300,310],value:(s,g,l)=>l.coldC},
+    {id:"boardGvPressure",tag:"104MP",perLoop:true,unit:"bar",limits:[null,null,85,90],value:(s,g)=>g.pressureBar},
+    {id:"boardGvLevel",tag:"105MN",perLoop:true,unit:"%",limits:[15,25,75,85],value:(s,g)=>g.levelPct},
     {id:"boardPline",tag:"PLIN",unit:"W/cm",limits:[null,null,400,435],value:s=>s.peakLinearWcm},
     {id:"boardDnBr",tag:"DNBR",unit:"—",limits:[1.4,1.5,null,null],value:s=>s.dnbr},
     {id:"boardFuel",tag:"TCRA",unit:"°C",limits:[null,null,1000,1200],value:s=>s.fuelC},
@@ -369,6 +369,18 @@
     show("boardCold",`${fmt(l.coldC,1)} °C`);
     show("boardGvPressure",`${fmt(g.pressureBar,1)} bar`);
     show("boardGvLevel",`${fmt(g.levelPct,1)} %`);
+    const overflowing=g.overflowKgS>0;
+    const rate=overflowing?0:g.waterMassRateKgS;
+    show("boardGvWaterBalance",`${rate>=0.05?"+":""}${fmt(rate,1)} kg/s`);
+    $("boardGvWaterBalance").classList.toggle("alarm-blink",overflowing);
+    $("boardGvOverflow").hidden=!overflowing;
+    const gvLevelRange=$("boardGvLevelRange");
+    const aboveRange=g.levelMetres>E.C.gvWideTopM;
+    gvLevelRange.hidden=!aboveRange&&g.levelMetres>=E.C.gvNarrowBottomM;
+    if(!gvLevelRange.hidden){
+      gvLevelRange.textContent=`GV ${g.index} hors gamme ${aboveRange?"haute":"basse"} · Masse d’eau ${fmt(g.waterKg/1000,1)} t`
+        +(overflowing?" · Débordement : masse plafonnée · prévoir de changer la turbine au prochain arrêt":"");
+    }
     show("boardFeed",`${fmt(g.feedKgS)} kg/s`);
     show("boardAsg",`${fmt(g.asgKgS,1)} kg/s`);
     $("boardAsg").title=!model.controls.asgAvailable?"ASG indisponible"
@@ -434,19 +446,47 @@
     });
     renderAlarms(s,g,l);
   }
+  function alarmLevel(alarm,s,g,l){
+    const value=alarm.value(s,g,l),[redLow,yellowLow,yellowHigh,redHigh]=alarmLimits[alarm.id];
+    if((redLow!==null&&value<=redLow)||(redHigh!==null&&value>=redHigh))return "danger";
+    return (yellowLow!==null&&value<=yellowLow)||(yellowHigh!==null&&value>=yellowHigh)?"warning":"";
+  }
+  function alarmTag(alarm,index){
+    return alarm.perLoop?`${index}${alarm.tag.slice(1)}`:alarm.tag;
+  }
+  function recordPhysicalLog(){
+    if(auxiliary||!logs)return;
+    logs.observe(model);
+    const s=model.state;
+    for(const alarm of alarmDefaults){
+      if(alarm.perLoop){
+        for(const g of s.gv)logs.alarm(alarmTag(alarm,g.index),alarmLevel(alarm,s,g,s.loops[g.index-1]),s.time);
+      }else logs.alarm(alarm.tag,alarmLevel(alarm,s),s.time);
+    }
+    for(const [id,title,,severity] of signalDefs)
+      logs.alarm(id,s.signals[id]?(severity==="trip"?"danger":"warning"):"",s.time,`CC-PROTECT · ${title}`);
+    for(const g of s.gv){
+      logs.alarm(`gcta-${g.index}`,g.dumpKgS>0.01?"danger":"",s.time,`Débit GCT-A · GV ${g.index}`);
+      logs.alarm(`asg-haut-${g.index}`,g.levelPct>90+1e-9?"danger":"",s.time,`ASG arrêtée sur haut niveau · GV ${g.index}`);
+      logs.alarm(`debordement-${g.index}`,g.overflowKgS>0?"danger":"",s.time,`Débordement GV ${g.index}`);
+    }
+    logs.alarm("R-IL",s.tripAt===null&&s.rods.R<s.rLimitPas-0.5?"danger":"",s.time,"R sous sa limite d’insertion");
+    logs.alarm("DPAX",E.isDpaxRightExceeded(s)?"danger":"",s.time,"DPAX au-delà de la limite droite");
+    logs.alarm("PT",E.isPtOutside(s)?"danger":"",s.time,"Hors domaine pression–température");
+    logs.alarm("risque-coeur",!s.endState&&s.coreDamageWarning?"danger":"",s.time,"Risque de cœur fondu");
+  }
   function renderAlarms(s,g,l){
     const active=[];
     for(const alarm of alarmDefaults){
-      const value=alarm.value(s,g,l),[redLow,orangeLow,orangeHigh,redHigh]=alarmLimits[alarm.id];
-      const level=(redLow!==null&&value<=redLow)||(redHigh!==null&&value>=redHigh)?"danger"
-        :(orangeLow!==null&&value<=orangeLow)||(orangeHigh!==null&&value>=orangeHigh)?"warning":"";
+      const level=alarmLevel(alarm,s,g,l);
       const card=$(alarm.id).parentElement;
       card.classList.toggle("alarm-danger",level==="danger");
       card.classList.toggle("alarm-warning",level==="warning");
-      if(level)active.push(`${alarm.tag} ${level==="danger"?"rouge":"orange"}`);
+      if(level)active.push(`${alarmTag(alarm,g.index)} ${level==="danger"?"rouge":"orange"}`);
     }
     const dumping=s.gv.filter(unit=>unit.dumpKgS>0.01).map(unit=>unit.index);
     if(dumping.length)active.push(`Débit GCT-A · GV ${dumping.join(", ")}`);
+    for(const unit of s.gv)if(unit.overflowKgS>0)active.push(`Débordement GV ${unit.index}`);
     if(s.tripAt===null&&s.rods.R<s.rLimitPas-0.5)active.push("R sous sa limite d'insertion");
     if(E.isDpaxRightExceeded(s))active.push("DPAX au-delà de la limite droite");
     $("alarmSummary").textContent=active.length?`${active.length} alarme${active.length>1?"s":""} active${active.length>1?"s":""} · ${active.join(" · ")}`:"Aucune alarme active.";
@@ -704,12 +744,13 @@
     const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.fillStyle="#fbfdff";ctx.fillRect(0,0,w,h);
     const left=45,right=w-20,top=25,bottom=h-34;
+    const yForDemand=pct=>bottom-pct/110*(bottom-top);
     ctx.strokeStyle="#dfeaf0";ctx.lineWidth=1;
-    for(let n=0;n<=5;n++){const y=bottom-n/5*(bottom-top);ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
-      ctx.fillStyle="#6b8594";ctx.font="11px Arial";ctx.fillText(`${n*20}%`,3,y+4);}
+    for(let pct=0;pct<=100;pct+=20){const y=yForDemand(pct);ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
+      ctx.fillStyle="#6b8594";ctx.font="11px Arial";ctx.fillText(`${pct}%`,3,y+4);}
     const name=$("transientSelect").value,duration=E.TRANSIENTS[name].duration;
     ctx.beginPath();for(let i=0;i<=300;i++){const t=duration*i/300,p=E.transientDemand(name,t);
-      const x=left+i/300*(right-left),y=bottom-Math.max(0,Math.min(110,p))/110*(bottom-top);
+      const x=left+i/300*(right-left),y=yForDemand(Math.max(0,Math.min(110,p)));
       if(!i)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
     ctx.strokeStyle="#159ec3";ctx.lineWidth=3;ctx.stroke();
     const u=model.controls,s=model.state;
@@ -749,7 +790,7 @@
     $("programElapsed").textContent=tLabel(u.transientElapsedS||0);
   }
   function render() {
-    if(!auxiliary)logs?.observe(model);if(activeView==='logs')logs?.render();
+    recordPhysicalLog();if(activeView==='logs')logs?.render();
     const s=model.state,u=model.controls;
     if(!auxiliary)certificate?.observe(model);
     const v=E.instrumentSnapshot(model,selectedGv);
@@ -849,12 +890,6 @@
         $("rManualInput").value=s.rods.R;
         $("rManualValue").textContent=`${fmt(s.rods.R)} pas extraits`;
       }
-      for(let i=0;i<4;i++){
-        const input=document.querySelector(`#gvFeedControls input[data-kind="manual"][data-gv="${i+1}"]`);
-        if(input)input.value=s.gv[i].feedValvePct;
-        const output=$(`gvManualOut${i}`);
-        if(output)output.textContent=`${fmt(s.gv[i].feedValvePct,1)} %`;
-      }
       $("heaterInput").value=s.heaterKW;
       $("heaterValue").textContent=`${fmt(s.heaterKW)} kW`;
       $("sprayInput").value=s.sprayPct;
@@ -863,6 +898,12 @@
     }
     for(let i=0;i<4;i++){
       const g=s.gv[i],graphTarget=u.gvGraphFeedPct[i];
+      const graphControlsAre=regulationActive&&Number.isFinite(graphTarget);
+      const feedInput=document.querySelector(`input[data-kind="manual"][data-gv="${i+1}"]`);
+      if(feedInput){
+        feedInput.disabled=graphControlsAre;
+        feedInput.value=graphControlsAre?g.feedValvePct:u.gvManualFeedPct[i];
+      }
       const feedTarget=s.lossOfVoltage||s.tripAt!==null?0:Math.max(0,Math.min(100,
         Number.isFinite(graphTarget)?graphTarget:u.gvManualFeedPct[i]));
       const feedOutput=$(`gvManualOut${i}`);
@@ -878,6 +919,7 @@
         output.title=`Ouverture réalisée · visée ${u.gvSteamValvePct[i]>=50?"ouverte":"fermée"}`;}
     }
     document.querySelectorAll("[data-regulated-control]").forEach(input=>{
+      if(input.dataset.kind==="manual")return;
       input.disabled=input.id==="rManualInput"&&u.allRodsTargetPas!==null
         ||regulationActive&&!(input.id==="rManualInput"&&u.rManualOverride);
     });
@@ -923,6 +965,7 @@
       +`${g.secondaryBreakAreaCm2>0?`${fmt(g.secondaryBreakAreaCm2)} cm² · ${fmt(g.secondaryBreakKgS,1)} kg/s`:"Brèche fermée"}`
       +` · cumul ${fmt(g.secondaryBreakReleasedKg/1000,2)} t<br>`
       +`Bilan eau : ARE ${fmt(g.feedKgS,1)} + ASG ${fmt(g.asgKgS,1)} − vapeur ${fmt(g.steamKgS,1)}`
+      +(g.overflowKgS>0?` − débordement ${fmt(g.overflowKgS,1)}`:"")
       +` = ${fmt(g.waterMassRateKgS,1)} kg/s</div>`).join("");
     renderEquipmentFaults();
     renderBoard();renderInventoryBalance();renderSignals();renderAxial();updateSvg();drawCoreCharts();drawHistory();drawLoadProgramChart();
@@ -1075,7 +1118,7 @@
     model.controls.rMode=regulationActive&&!enabled?"graph":"manual";
     $("rManualInput").value=model.controls.rManualPas;
     $("rManualValue").textContent=`${fmt(model.controls.rManualPas)} pas extraits`;
-    sendEditorTick(0);render();
+    sendEditorTick();render();
   }
   function bindManualExtras() {
     $("rManualOverride").addEventListener("change",e=>changeManualROverride(e.target.checked));
@@ -1118,25 +1161,28 @@
     $(editorFrames[mode]).contentWindow?.postMessage(payload,"*");
     return null;
   }
-  function sendEditorTick(dt=0) {
+  function sendEditorTick() {
     if(auxiliary)return;
-    if(pendingCcStep)return;
     // Rafraîchissement d'affichage uniquement : le calcul des CC appartient
     // aux sous-pas physiques, jamais à la cadence de dessin du navigateur.
     const payload={type:"centurion-editor-tick",dt:0,displayOnly:true,signals:editorSignals(),
       rManualOverride:model.controls.rManualOverride||model.controls.allRodsTargetPas!==null};
-    for(const mode of ["regul","protect"])
-      if(editorReady[mode]){
-        const response=dispatchEditor(mode,payload);
-        if(response&&!running)applyEditorOutputs(response);
+    for(const mode of ["regul","protect"]){
+      if(!editorReady[mode])continue;
+      if(pendingCcStep?.modes.includes(mode)){
+        dispatchEditor(mode,{type:"centurion-editor-refresh"});
+        continue;
       }
+      const response=dispatchEditor(mode,payload);
+      if(response&&!running&&!pendingCcStep)applyEditorOutputs(response);
+    }
   }
   function advanceControlledStep() {
     if(pendingCcStep)return false;
     advanceAutoStep();
     const modes=[...(regulationActive?["regul"]:[]),...(protectionActive?["protect"]:[])]
       .filter(mode=>editorReady[mode]);
-    E.step(model,0.1);certificate?.observe(model);carry-=0.1;
+    E.step(model,0.1);recordPhysicalLog();certificate?.observe(model);carry-=0.1;
     if(!modes.length||model.state.endState)return true;
     const tick={id:++ccTickId,modes,responses:{}};
     pendingCcStep=tick;
@@ -1209,7 +1255,7 @@
     if(notifyEditor&&editorReady.regul)
       dispatchEditor("regul",{type:"centurion-editor-enable",enabled:regulationActive,
         signals:editorSignals(),rManualOverride:model.controls.rManualOverride});
-    sendEditorTick(0);
+    sendEditorTick();
     render();
   }
   function setProtectionActive(enabled,notifyEditor=true){
@@ -1220,7 +1266,7 @@
     if(notifyEditor&&editorReady.protect)
       dispatchEditor("protect",{type:"centurion-editor-enable",enabled:protectionActive,
         signals:editorSignals()});
-    sendEditorTick(0);
+    sendEditorTick();
     render();
   }
   function applyEditorOutputs(message){
@@ -1276,7 +1322,7 @@
       dispatchEditor(mode,{type:"centurion-editor-enable",
         enabled:mode==="regul"?regulationActive:protectionActive,
         signals:editorSignals(),rManualOverride:model.controls.rManualOverride});
-      sendEditorTick(0);
+      sendEditorTick();
     }
     if(data?.type==="centurion-editor-enabled"){
       if(data.mode==="regul"&&regulationActive!==Boolean(data.enabled))
@@ -1453,14 +1499,14 @@
   }
   function bindSetpointControls(){
     for(const [name,id] of Object.entries(SETPOINT_INPUTS)){
-      bindNumber(id,value=>{E.setManualSetpoint(model,name,value);sendEditorTick(0);});
+      bindNumber(id,value=>{E.setManualSetpoint(model,name,value);sendEditorTick();});
       $(id+"Rate").addEventListener("change",e=>{
         const rate=e.target.value==="instant"?null:Number(e.target.value);
         if(!E.SETPOINT_RATES.includes(rate))return;
         model.controls.setpointRamps[name].rate=rate;
         const target=model.controls.setpointRamps[name].target;
         if(rate===null&&target!==null)E.setManualSetpoint(model,name,target);
-        sendEditorTick(0);render();
+        sendEditorTick();render();
       });
       const config=E.SETPOINT_CONTROLS[name];
       if(config.manual)$(id+"Manual").addEventListener("change",e=>{
@@ -1470,7 +1516,7 @@
         }else{
           model.controls[config.manual]=false;model.controls.setpointRamps[name].target=null;
         }
-        sendEditorTick(0);render();
+        sendEditorTick();render();
       });
     }
   }
@@ -1495,11 +1541,11 @@
         $("alarmStatus").classList.add("error");return;
       }
       values[i]=next;$("alarmStatus").textContent="Seuils appliqués à la surveillance.";
-      $("alarmStatus").classList.remove("error");renderBoard();
+      $("alarmStatus").classList.remove("error");recordPhysicalLog();renderBoard();
     });
     $("resetAlarms").addEventListener("click",()=>{
       for(const a of alarmDefaults)alarmLimits[a.id]=[...a.limits];
-      renderAlarmTable();renderBoard();$("alarmStatus").textContent="Seuils initiaux rétablis.";
+      renderAlarmTable();recordPhysicalLog();renderBoard();$("alarmStatus").textContent="Seuils initiaux rétablis.";
     });
     document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>activateView(b.dataset.view)));
     document.querySelectorAll(".diagram-tab").forEach(b=>b.addEventListener("click",()=>setDiagram(b.dataset.diagram)));
@@ -1508,7 +1554,7 @@
     $("ptTrailWindow").addEventListener("change",updateSvg);
     $("ptProbeRelease").addEventListener("click",releasePtProbe);
     for(const [id,target] of [["allRodsDown",0],["allRodsUp",260],["allRodsRelease",null]])
-      $(id).addEventListener("click",()=>{if(E.commandAllRods(model,target)){if(target!==null)running=true;sendEditorTick(0);render();}});
+      $(id).addEventListener("click",()=>{if(E.commandAllRods(model,target)){if(target!==null)running=true;sendEditorTick();render();}});
     $("auxiliarySprayInput").addEventListener("input",e=>{
       model.controls.manualAuxiliarySprayM3h=Number(e.target.value);render();
     });
@@ -1588,7 +1634,7 @@
       for(const [mode,id] of [["regul","regulationEditor"],["protect","protectionEditor"]])
         if(editorReady[mode])dispatchEditor(mode,{type:"centurion-editor-reset",
           enabled:mode==="regul"?regulationActive:protectionActive,signals});
-      sendEditorTick(0);
+      sendEditorTick();
     });
     $("simSpeed").addEventListener("change",e=>{
       speed=model.state.coreDamageWarning?1:Number(e.target.value);e.target.value=String(speed);
@@ -1886,7 +1932,7 @@
       carry=Math.min(30,carry+elapsed*speed);
       advanceSimulationTime();
     }
-    if(now-lastPaint>120){sendEditorTick(0);render();lastPaint=now;}
+    if(now-lastPaint>120){sendEditorTick();render();lastPaint=now;}
     requestAnimationFrame(frame);
   }
   model.controls.protectionGraphMode=true;
